@@ -1,15 +1,16 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import App from "../src/App";
+import { renderApp } from "./helpers";
 
 describe("<App />", () => {
-  it("muestra el título del juego", () => {
-    render(
-      <MemoryRouter>
-        <App />
-      </MemoryRouter>,
-    );
+  it("arranca en la pantalla de inicio", () => {
+    renderApp();
+
+    expect(screen.getByRole("heading", { name: "Palabras Encadenadas" })).toBeInTheDocument();
+  });
+
+  it("una ruta que no existe vuelve al inicio", () => {
+    renderApp("/no-existe");
 
     expect(screen.getByRole("heading", { name: "Palabras Encadenadas" })).toBeInTheDocument();
   });

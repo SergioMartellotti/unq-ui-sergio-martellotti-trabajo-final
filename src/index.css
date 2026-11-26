@@ -11,9 +11,18 @@
 
   --color-screen: #000000;  /* fondo de la pantalla */
   --color-ink: #ffffff;     /* texto principal y palabras pares de la cadena */
-  --color-primary: #ff2d2d; /* acentos y palabras impares de la cadena */
+  --color-primary: #33ff33; /* verde fósforo: acentos y palabras impares de la cadena */
   --color-error: #ffe600;   /* errores y últimos segundos del turno */
   --color-muted: #888888;   /* textos secundarios */
+
+  /* Parpadeo seco (sin fundido), como los carteles de las máquinas arcade. */
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {

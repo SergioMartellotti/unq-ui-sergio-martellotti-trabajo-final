@@ -1,13 +1,19 @@
-// Por ahora solo muestra el título; las pantallas (inicio, reglas, juego)
-// se agregan en los próximos pasos.
+import { Navigate, Route, Routes } from "react-router-dom";
+import Game from "./components/game/Game";
+import Home from "./components/home/Home";
+import Rules from "./components/rules/Rules";
+import { ROUTES } from "./constants/routes";
+
 function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center p-4">
-      <h1 className="font-arcade text-primary text-center text-[24px] leading-[40px]">
-        Palabras Encadenadas
-      </h1>
-    </main>
-  )
+    <Routes>
+      <Route path={ROUTES.HOME} element={<Home />} />
+      <Route path={ROUTES.GAME} element={<Game />} />
+      <Route path={ROUTES.RULES} element={<Rules />} />
+      {/* Cualquier otra ruta vuelve al inicio */}
+      <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;
