@@ -7,7 +7,7 @@ describe("<Rules />", () => {
   it("explica las reglas con la duración del turno", () => {
     renderApp("/reglas");
 
-    expect(screen.getByRole("heading", { name: "Reglas" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Reglas del sistema" })).toBeInTheDocument();
     expect(screen.getByText(/empezar con la última letra de la anterior/)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(`Tenés ${TURN_SECONDS} segundos por turno`))).toBeInTheDocument();
   });

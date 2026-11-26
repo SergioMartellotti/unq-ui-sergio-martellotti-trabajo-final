@@ -1,7 +1,13 @@
 import { TURN_SECONDS } from "../../constants/game";
 import { ROUTES } from "../../constants/routes";
+import { RULES_PROMPT } from "../../constants/texts";
 import ArcadeButton from "../ui/ArcadeButton";
 import ScreenLayout from "../ui/ScreenLayout";
+import TypedLine from "../ui/TypedLine";
+
+// Se define fuera del componente para que sea siempre el mismo array
+// (el hook de la animación lo usa como dependencia).
+const PROMPT_MESSAGES = [RULES_PROMPT];
 
 const RULES = [
   "Escribí cualquier palabra para empezar la cadena.",
@@ -11,7 +17,7 @@ const RULES = [
   "Cada letra de una palabra válida suma 1 punto.",
   `Tenés ${TURN_SECONDS} segundos por turno. El tiempo arranca con la primera palabra y vuelve a ${TURN_SECONDS} con cada palabra válida.`,
   "Las palabras inválidas no suman puntos ni reinician el tiempo.",
-  "Si el tiempo llega a 0, termina la partida.",
+  "Si el tiempo llega a 0, el sistema te desconecta y termina la partida.",
 ];
 
 // Ejemplo de la consigna, alternando los colores igual que en la cadena del juego.
@@ -20,13 +26,20 @@ const EXAMPLE = ["casa", "árbol", "luna"];
 export default function Rules() {
   return (
     <ScreenLayout>
-      <h1 className="font-arcade text-[20px] leading-[32px] text-primary uppercase">Reglas</h1>
+      <h1 className="font-arcade text-[20px] leading-[32px] text-primary text-center uppercase">
+        Reglas del sistema
+      </h1>
+
+      {/* min-h: reserva el alto de la línea para que no salte mientras se escribe */}
+      <p className="w-full min-h-[26px]">
+        <TypedLine messages={PROMPT_MESSAGES} accessibleText={RULES_PROMPT} loop={false} />
+      </p>
 
       <ol className="w-full flex flex-col gap-[12px] font-terminal text-[22px] leading-[26px] text-ink">
         {RULES.map((rule, index) => (
           <li key={rule} className="flex gap-[12px]">
-            <span aria-hidden="true" className="text-primary">
-              {index + 1}.
+            <span aria-hidden="true" className="font-matrix text-[18px] text-primary shrink-0">
+              [{String(index + 1).padStart(2, "0")}]
             </span>
             <span>{rule}</span>
           </li>

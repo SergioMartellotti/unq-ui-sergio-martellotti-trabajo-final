@@ -2,6 +2,7 @@ import { ROUTES } from "../../constants/routes";
 import ArcadeButton from "../ui/ArcadeButton";
 import GameTitle from "../ui/GameTitle";
 import ScreenLayout from "../ui/ScreenLayout";
+import HomeSubtitle from "./HomeSubtitle";
 
 // Pantalla de inicio: el "menú" de la máquina arcade.
 export default function Home() {
@@ -9,9 +10,7 @@ export default function Home() {
     <ScreenLayout>
       <GameTitle />
 
-      <p className="font-terminal text-[24px] leading-[28px] text-muted text-center">
-        Encadená palabras antes de que se acabe el tiempo
-      </p>
+      <HomeSubtitle />
 
       <nav aria-label="Menú principal" className="w-full flex flex-col items-center gap-[16px]">
         <ArcadeButton to={ROUTES.GAME} variant="primary">

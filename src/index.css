@@ -8,6 +8,7 @@
 @theme {
   --font-arcade: "Press Start 2P", ui-monospace, monospace; /* títulos, botones y números */
   --font-terminal: "VT323", ui-monospace, monospace;        /* palabras y textos */
+  --font-matrix: "Share Tech Mono", ui-monospace, monospace; /* mensajes "del sistema" */
 
   --color-screen: #000000;  /* fondo de la pantalla */
   --color-ink: #ffffff;     /* texto principal y palabras pares de la cadena */
