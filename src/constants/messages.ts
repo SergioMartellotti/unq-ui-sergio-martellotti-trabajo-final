@@ -1,0 +1,14 @@
+// Mensajes que explican qué pasa en el juego (los textos de ambientación
+// están en constants/texts.ts).
+
+export const ERRORS = {
+  WORD_NOT_FOUND: "ERROR: palabra no encontrada en el diccionario",
+  CONNECTION: "ERROR: no se pudo conectar con el diccionario. Probá de nuevo",
+  VALIDATION_FAILED: "ERROR: no se pudo validar la palabra. Probá de nuevo",
+} as const;
+
+export const NOTICES = {
+  WAITING_FIRST_WORD: "esperando la primera palabra...",
+  VALIDATING: "Consultando la matrix...",
+  wordAccepted: (word: string) => `OK: "${word}" existe en el diccionario`,
+} as const;
