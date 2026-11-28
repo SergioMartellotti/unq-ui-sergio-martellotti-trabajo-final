@@ -3,6 +3,7 @@
 
 export const ERRORS = {
   WORD_NOT_FOUND: "ERROR: palabra no encontrada en el diccionario",
+  WORD_REPEATED: "ERROR: palabra ya registrada en la cadena",
   CONNECTION: "ERROR: no se pudo conectar con el diccionario. Probá de nuevo",
   VALIDATION_FAILED: "ERROR: no se pudo validar la palabra. Probá de nuevo",
   chainBroken: (letter: string) =>

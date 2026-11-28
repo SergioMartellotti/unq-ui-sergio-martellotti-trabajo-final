@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import { ERRORS, NOTICES } from "../../constants/messages";
 import { ROUTES } from "../../constants/routes";
 import { wordExists } from "../../services/wordService";
-import { followsChain, lastLetter, normalizeWord } from "../../utils/word";
+import { followsChain, isRepeated, lastLetter, normalizeWord, totalScore } from "../../utils/word";
 import ArcadeButton from "../ui/ArcadeButton";
 import ScreenLayout from "../ui/ScreenLayout";
 import TypedLine from "../ui/TypedLine";
+import ScoreBoard from "./ScoreBoard";
 import WordChain from "./WordChain";
 import WordForm from "./WordForm";
 
@@ -14,8 +15,8 @@ type Feedback = {
   text: string;
 };
 
-// Pantalla de la partida. Valida cada palabra (encadenamiento y API) y arma
-// la cadena; el timer, el puntaje y las repetidas vienen después.
+// Pantalla de la partida. Valida cada palabra (repetida, encadenamiento y API),
+// arma la cadena y muestra el puntaje; el timer viene después.
 export default function Game() {
   const [words, setWords] = useState<string[]>([]);
   const [validating, setValidating] = useState(false);
@@ -31,6 +32,10 @@ export default function Game() {
 
     // Primero lo que se puede chequear sin la API: así no se hace un request
     // que igual va a fallar y el error aparece al instante.
+    if (isRepeated(words, word)) {
+      setFeedback({ type: "error", text: ERRORS.WORD_REPEATED });
+      return false;
+    }
     if (!followsChain(lastWord, word)) {
       setFeedback({ type: "error", text: ERRORS.chainBroken(lastLetter(lastWord ?? "")) });
       return false;
@@ -57,6 +62,8 @@ export default function Game() {
   return (
     <ScreenLayout>
       <h1 className="font-arcade text-[20px] leading-[32px] text-primary uppercase">Partida</h1>
+
+      <ScoreBoard score={totalScore(words)} wordCount={words.length} />
 
       <p className="w-full min-h-[26px]">
         {/* key: cuando cambia el texto, la línea se vuelve a escribir desde cero */}

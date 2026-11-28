@@ -1,5 +1,50 @@
 import { describe, expect, it } from "vitest";
-import { firstLetter, followsChain, lastLetter, normalizeWord, removeAccents } from "../src/utils/word";
+import {
+  firstLetter,
+  followsChain,
+  isRepeated,
+  lastLetter,
+  normalizeWord,
+  removeAccents,
+  totalScore,
+  wordScore,
+} from "../src/utils/word";
+
+describe("isRepeated", () => {
+  it("detecta una palabra que ya está en la cadena", () => {
+    expect(isRepeated(["casa", "árbol"], "casa")).toBe(true);
+  });
+
+  it("no distingue tildes ni mayúsculas", () => {
+    expect(isRepeated(["árbol"], "arbol")).toBe(true);
+    expect(isRepeated(["arbol"], "ÁRBOL")).toBe(true);
+  });
+
+  it("la ñ no es una n: caño y cano son distintas", () => {
+    expect(isRepeated(["caño"], "cano")).toBe(false);
+  });
+
+  it("una palabra nueva no es repetida", () => {
+    expect(isRepeated(["casa"], "luna")).toBe(false);
+    expect(isRepeated([], "casa")).toBe(false);
+  });
+});
+
+describe("wordScore / totalScore", () => {
+  it("cada letra vale 1 punto, también las que tienen tilde y la ñ", () => {
+    expect(wordScore("casa")).toBe(4);
+    expect(wordScore("árbol")).toBe(5);
+    expect(wordScore("caño")).toBe(4);
+  });
+
+  it("el total es la suma de las palabras (ejemplo de la consigna)", () => {
+    expect(totalScore(["casa", "árbol", "luna"])).toBe(13);
+  });
+
+  it("sin palabras el total es 0", () => {
+    expect(totalScore([])).toBe(0);
+  });
+});
 
 describe("normalizeWord", () => {
   it("saca los espacios del principio y del final", () => {

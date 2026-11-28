@@ -121,6 +121,51 @@ describe("<Game />", () => {
     expect(within(screen.getByRole("list", { name: "Cadena de palabras" })).getAllByRole("listitem")).toHaveLength(1);
   });
 
+  it("si la palabra ya está en la cadena (aunque cambie la tilde) muestra el error sin consultar la API", async () => {
+    const fetchMock = mockFetch();
+    fetchMock.mockImplementation(async () => jsonResponse({ exists: true }));
+    const user = renderGame();
+
+    for (const word of ["casa", "árbol", "luna"]) {
+      await submitWord(user, word);
+      await screen.findByText(NOTICES.wordAccepted(word));
+    }
+    await submitWord(user, "ARBOL");
+
+    expect(screen.getByRole("alert")).toHaveTextContent(ERRORS.WORD_REPEATED);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(screen.getByLabelText("Palabra")).toHaveValue("ARBOL");
+  });
+
+  it("arranca en 0 puntos y suma 1 por letra de cada palabra válida", async () => {
+    mockFetch().mockImplementation(async () => jsonResponse({ exists: true }));
+    const user = renderGame();
+    expect(screen.getByText("0000")).toBeInTheDocument();
+
+    for (const word of ["casa", "árbol", "luna"]) {
+      await submitWord(user, word);
+      await screen.findByText(NOTICES.wordAccepted(word));
+    }
+
+    expect(screen.getByText("0013")).toBeInTheDocument(); // 4 + 5 + 4
+    expect(screen.getByText("03")).toBeInTheDocument(); // cantidad de palabras
+  });
+
+  it("las palabras inválidas no suman puntos", async () => {
+    mockFetch()
+      .mockResolvedValueOnce(jsonResponse({ exists: true }))
+      .mockResolvedValueOnce(jsonResponse({ exists: false }));
+    const user = renderGame();
+
+    await submitWord(user, "casa");
+    await screen.findByText(NOTICES.wordAccepted("casa"));
+    await user.clear(screen.getByLabelText("Palabra"));
+    await submitWord(user, "axyzqw");
+    await screen.findByRole("alert");
+
+    expect(screen.getByText("0004")).toBeInTheDocument();
+  });
+
   it("si no hay conexión con la API muestra el error", async () => {
     mockFetch().mockRejectedValue(new TypeError("Failed to fetch"));
     const user = renderGame();
