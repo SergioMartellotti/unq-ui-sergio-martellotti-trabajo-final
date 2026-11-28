@@ -11,8 +11,8 @@
   --font-matrix: "Share Tech Mono", ui-monospace, monospace; /* mensajes "del sistema" */
 
   --color-screen: #000000;  /* fondo de la pantalla */
-  --color-ink: #ffffff;     /* texto principal y palabras pares de la cadena */
-  --color-primary: #33ff33; /* verde fósforo: acentos y palabras impares de la cadena */
+  --color-ink: #ffffff;     /* texto principal */
+  --color-primary: #33ff33; /* verde fósforo: acentos y palabras de la cadena */
   --color-error: #ffe600;   /* errores y últimos segundos del turno */
   --color-muted: #888888;   /* textos secundarios */
 
@@ -22,6 +22,20 @@
   @keyframes blink {
     50% {
       opacity: 0;
+    }
+  }
+
+  /* Cada letra de la cadena "cae" desde arriba, como la lluvia de Matrix. */
+  --animate-drop: drop 0.25s ease-out both;
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-0.6em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }

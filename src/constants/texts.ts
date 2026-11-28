@@ -15,7 +15,7 @@ export const RULES_PROMPT = "cargando protocolo... listo";
 
 // Velocidades del efecto de máquina de escribir, en milisegundos.
 export const TYPEWRITER = {
-  TYPE_MS: 90, // entre letra y letra al escribir
-  DELETE_MS: 35, // entre letra y letra al borrar
-  PAUSE_MS: 4000, // con el mensaje completo antes de empezar a borrarlo
+  TYPE_MS: 70, // entre letra y letra al escribir
+  DELETE_MS: 30, // entre letra y letra al borrar
+  PAUSE_MS: 3000, // con el mensaje completo antes de empezar a borrarlo
 } as const;

@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ERRORS, NOTICES } from "../../constants/messages";
 import { ROUTES } from "../../constants/routes";
 import { wordExists } from "../../services/wordService";
-import { normalizeWord } from "../../utils/word";
+import { followsChain, lastLetter, normalizeWord } from "../../utils/word";
 import ArcadeButton from "../ui/ArcadeButton";
 import ScreenLayout from "../ui/ScreenLayout";
 import TypedLine from "../ui/TypedLine";
+import WordChain from "./WordChain";
 import WordForm from "./WordForm";
 
 type Feedback = {
@@ -13,22 +14,33 @@ type Feedback = {
   text: string;
 };
 
-// Fuera del componente para que sea siempre el mismo array (lo usa el hook de la animación).
-const PROMPT_MESSAGES = [NOTICES.WAITING_FIRST_WORD];
-
-// Pantalla de la partida. Por ahora valida cada palabra contra la API y
-// muestra el resultado; la cadena, el puntaje y el timer vienen después.
+// Pantalla de la partida. Valida cada palabra (encadenamiento y API) y arma
+// la cadena; el timer, el puntaje y las repetidas vienen después.
 export default function Game() {
+  const [words, setWords] = useState<string[]>([]);
   const [validating, setValidating] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
+  const lastWord = words.at(-1);
+  const prompt = lastWord ? NOTICES.nextLetter(lastLetter(lastWord)) : NOTICES.WAITING_FIRST_WORD;
+  // Mismo array mientras no cambie el texto (el hook de la animación lo usa como dependencia).
+  const promptMessages = useMemo(() => [prompt], [prompt]);
+
   const handleSubmit = async (rawWord: string): Promise<boolean> => {
     const word = normalizeWord(rawWord);
+
+    // Primero lo que se puede chequear sin la API: así no se hace un request
+    // que igual va a fallar y el error aparece al instante.
+    if (!followsChain(lastWord, word)) {
+      setFeedback({ type: "error", text: ERRORS.chainBroken(lastLetter(lastWord ?? "")) });
+      return false;
+    }
+
     setValidating(true);
     setFeedback(null);
-
     try {
       if (await wordExists(word)) {
+        setWords((current) => [...current, word]);
         setFeedback({ type: "success", text: NOTICES.wordAccepted(word) });
         return true;
       }
@@ -47,7 +59,8 @@ export default function Game() {
       <h1 className="font-arcade text-[20px] leading-[32px] text-primary uppercase">Partida</h1>
 
       <p className="w-full min-h-[26px]">
-        <TypedLine messages={PROMPT_MESSAGES} accessibleText={NOTICES.WAITING_FIRST_WORD} loop={false} />
+        {/* key: cuando cambia el texto, la línea se vuelve a escribir desde cero */}
+        <TypedLine key={prompt} messages={promptMessages} accessibleText={prompt} loop={false} />
       </p>
 
       <WordForm onSubmit={handleSubmit} busy={validating} />
@@ -70,6 +83,8 @@ export default function Game() {
           </p>
         )}
       </div>
+
+      <WordChain words={words} />
 
       <ArcadeButton to={ROUTES.HOME}>Volver</ArcadeButton>
     </ScreenLayout>

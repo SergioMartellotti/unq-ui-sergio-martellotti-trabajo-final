@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ERRORS, NOTICES } from "../src/constants/messages";
 import { jsonResponse, mockFetch, renderApp, requestedUrl } from "./helpers";
@@ -80,6 +80,45 @@ describe("<Game />", () => {
 
     await user.click(screen.getByRole("button", { name: "Enviar" }));
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("las palabras válidas se agregan a la cadena, en orden", async () => {
+    mockFetch().mockImplementation(async () => jsonResponse({ exists: true }));
+    const user = renderGame();
+
+    await submitWord(user, "casa");
+    await screen.findByText(NOTICES.wordAccepted("casa"));
+    await submitWord(user, "Árbol");
+    await screen.findByText(NOTICES.wordAccepted("árbol"));
+
+    const chain = screen.getByRole("list", { name: "Cadena de palabras" });
+    const items = within(chain).getAllByRole("listitem");
+    expect(items).toHaveLength(2);
+    expect(within(items[0]).getByText("casa")).toBeInTheDocument();
+    expect(within(items[1]).getByText("árbol")).toBeInTheDocument();
+  });
+
+  it("después de una palabra válida indica con qué letra sigue la cadena", async () => {
+    mockFetch().mockResolvedValue(jsonResponse({ exists: true }));
+    const user = renderGame();
+
+    await submitWord(user, "mamá");
+
+    expect(await screen.findByText(NOTICES.nextLetter("a"))).toBeInTheDocument();
+  });
+
+  it("si la palabra no respeta la cadena muestra el error sin consultar la API", async () => {
+    const fetchMock = mockFetch();
+    fetchMock.mockResolvedValue(jsonResponse({ exists: true }));
+    const user = renderGame();
+
+    await submitWord(user, "casa");
+    await screen.findByText(NOTICES.wordAccepted("casa"));
+    await submitWord(user, "luna");
+
+    expect(screen.getByRole("alert")).toHaveTextContent(ERRORS.chainBroken("a"));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(within(screen.getByRole("list", { name: "Cadena de palabras" })).getAllByRole("listitem")).toHaveLength(1);
   });
 
   it("si no hay conexión con la API muestra el error", async () => {

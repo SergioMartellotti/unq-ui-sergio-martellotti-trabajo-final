@@ -20,7 +20,7 @@ const RULES = [
   "Si el tiempo llega a 0, el sistema te desconecta y termina la partida.",
 ];
 
-// Ejemplo de la consigna, alternando los colores igual que en la cadena del juego.
+// Ejemplo de la consigna, en verde igual que la cadena del juego.
 const EXAMPLE = ["casa", "árbol", "luna"];
 
 export default function Rules() {
@@ -52,7 +52,7 @@ export default function Rules() {
           {EXAMPLE.map((word, index) => (
             <span key={word}>
               {index > 0 && <span className="text-muted"> → </span>}
-              <span className={index % 2 === 0 ? "text-primary" : "text-ink"}>{word}</span>
+              <span className="text-primary">{word}</span>
             </span>
           ))}
         </p>
