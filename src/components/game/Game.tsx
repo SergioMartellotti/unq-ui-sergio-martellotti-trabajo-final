@@ -43,10 +43,11 @@ function GameSession({ onPlayAgain }: { onPlayAgain: () => void }) {
   return (
     // Arriba de todo: en el celular el teclado tapa la mitad de abajo de la pantalla.
     <ScreenLayout align="top">
-      {/* Se ve el nombre del juego; "Partida" es el título de la pantalla para
-          lectores de pantalla (que no lean "Palabras Encadenadas" en todas). */}
-      <h1 className="sr-only">Partida</h1>
-      <GameTitle compact />
+      {/* Nombre del juego (decorativo) y debajo el título de la pantalla. */}
+      <div className="flex flex-col items-center gap-[4px]">
+        <GameTitle compact />
+        <h1 className="font-arcade text-[12px] leading-[20px] sm:text-[14px] text-muted uppercase">Partida</h1>
+      </div>
 
       <div className="w-full flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[8px]">
         <Link
