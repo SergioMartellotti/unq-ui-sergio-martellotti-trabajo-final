@@ -3,6 +3,7 @@ import { NOTICES } from "../../constants/messages";
 import { ROUTES } from "../../constants/routes";
 import { formatScore } from "../../utils/format";
 import ArcadeButton from "../ui/ArcadeButton";
+import ButtonRow from "../ui/ButtonRow";
 import ScreenLayout from "../ui/ScreenLayout";
 import TypedLine from "../ui/TypedLine";
 import WordChain from "./WordChain";
@@ -53,12 +54,12 @@ export default function GameOver({ words, score, onPlayAgain }: GameOverProps) {
 
       <WordChain words={words} />
 
-      <nav aria-label="Acciones" className="w-full flex flex-col items-center gap-[16px]">
+      <ButtonRow label="Acciones">
+        <ArcadeButton to={ROUTES.HOME}>Volver al inicio</ArcadeButton>
         <ArcadeButton onClick={onPlayAgain} variant="primary">
           Jugar de nuevo
         </ArcadeButton>
-        <ArcadeButton to={ROUTES.HOME}>Volver al inicio</ArcadeButton>
-      </nav>
+      </ButtonRow>
     </ScreenLayout>
   );
 }

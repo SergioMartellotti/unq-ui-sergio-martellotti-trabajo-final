@@ -3,6 +3,7 @@ import { ROUTES } from "../../constants/routes";
 import { RULES_PROMPT } from "../../constants/texts";
 import { formatTwoDigits } from "../../utils/format";
 import ArcadeButton from "../ui/ArcadeButton";
+import ButtonRow from "../ui/ButtonRow";
 import ScreenLayout from "../ui/ScreenLayout";
 import TypedLine from "../ui/TypedLine";
 
@@ -60,12 +61,12 @@ export default function Rules() {
         <p className="font-terminal text-[22px] leading-[26px] text-muted">4 + 5 + 4 = 13 puntos</p>
       </section>
 
-      <nav aria-label="Acciones" className="w-full flex flex-col items-center gap-[16px]">
+      <ButtonRow label="Acciones">
+        <ArcadeButton to={ROUTES.HOME}>Volver</ArcadeButton>
         <ArcadeButton to={ROUTES.GAME} variant="primary">
           Iniciar
         </ArcadeButton>
-        <ArcadeButton to={ROUTES.HOME}>Volver</ArcadeButton>
-      </nav>
+      </ButtonRow>
     </ScreenLayout>
   );
 }

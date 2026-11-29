@@ -14,11 +14,12 @@ type ArcadeButtonProps = {
   size?: ArcadeButtonSize;
 };
 
-const baseClasses = `border-4 font-arcade text-center uppercase transition-colors
+// flex + items-center: si en una fila un botón ocupa dos líneas, el texto del otro queda centrado en el alto.
+const baseClasses = `flex items-center justify-center border-4 font-arcade text-center uppercase transition-colors
                      focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-error`;
 
 const sizeClasses: Record<ArcadeButtonSize, string> = {
-  full: "w-full max-w-[320px] px-[24px] py-[16px] text-[14px] leading-[20px]",
+  full: "w-full max-w-[320px] px-[12px] sm:px-[24px] py-[16px] text-[14px] leading-[20px]",
   compact: "shrink-0 px-[16px] py-[12px] text-[12px] leading-[16px]",
 };
 
@@ -39,7 +40,7 @@ export default function ArcadeButton({
 
   if (to) {
     return (
-      <Link to={to} onClick={onClick} className={`block ${className}`}>
+      <Link to={to} onClick={onClick} className={className}>
         {children}
       </Link>
     );
