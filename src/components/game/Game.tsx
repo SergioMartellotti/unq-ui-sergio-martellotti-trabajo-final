@@ -5,6 +5,7 @@ import { NOTICES } from "../../constants/messages";
 import { ROUTES } from "../../constants/routes";
 import { useGame } from "../../hooks/useGame";
 import { lastLetter } from "../../utils/word";
+import GameTitle from "../ui/GameTitle";
 import ScreenLayout from "../ui/ScreenLayout";
 import TimeFade from "../ui/TimeFade";
 import TypedLine from "../ui/TypedLine";
@@ -42,9 +43,10 @@ function GameSession({ onPlayAgain }: { onPlayAgain: () => void }) {
   return (
     // Arriba de todo: en el celular el teclado tapa la mitad de abajo de la pantalla.
     <ScreenLayout align="top">
-      {/* El título no se muestra (ocupa lugar que hace falta en el celular),
-          pero sigue siendo el título de la pantalla para lectores de pantalla. */}
+      {/* Se ve el nombre del juego; "Partida" es el título de la pantalla para
+          lectores de pantalla (que no lean "Palabras Encadenadas" en todas). */}
       <h1 className="sr-only">Partida</h1>
+      <GameTitle compact />
 
       <div className="w-full flex flex-wrap items-center justify-between gap-x-[16px] gap-y-[8px]">
         <Link
