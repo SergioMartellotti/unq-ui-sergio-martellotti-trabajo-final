@@ -5,13 +5,15 @@ import { vi } from "vitest";
 import App from "../src/App";
 
 // Renderiza la app completa arrancando en `path` y devuelve el userEvent listo para usar.
-export function renderApp(path = "/") {
+// Con fake timers hay que pasar { advanceTimers } para que userEvent no se quede
+// esperando un reloj que no avanza (ver tests/GameTimer.test.tsx).
+export function renderApp(path = "/", userOptions?: Parameters<typeof userEvent.setup>[0]) {
   render(
     <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   );
-  return userEvent.setup();
+  return userEvent.setup(userOptions);
 }
 
 export function jsonResponse(body: unknown, status = 200) {

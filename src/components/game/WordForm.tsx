@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import ArcadeButton from "../ui/ArcadeButton";
+import TimeFade from "../ui/TimeFade";
 
 type WordFormProps = {
   // Recibe la palabra escrita (sin espacios en los bordes). Devuelve true si
@@ -8,10 +9,12 @@ type WordFormProps = {
   // true mientras se valida una palabra: se puede seguir escribiendo,
   // pero no se puede mandar otra hasta que llegue la respuesta.
   busy: boolean;
+  // Opacidad del botón Enviar: se apaga con el tiempo del turno (1 = normal).
+  submitOpacity?: number;
 };
 
 // Línea de comandos donde se escribe cada palabra. Se envía con Enter o con el botón.
-export default function WordForm({ onSubmit, busy }: WordFormProps) {
+export default function WordForm({ onSubmit, busy, submitOpacity = 1 }: WordFormProps) {
   const [word, setWord] = useState("");
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -41,9 +44,11 @@ export default function WordForm({ onSubmit, busy }: WordFormProps) {
         />
       </div>
 
-      <ArcadeButton type="submit" variant="primary">
-        Enviar
-      </ArcadeButton>
+      <TimeFade opacity={submitOpacity} className="w-full flex justify-center">
+        <ArcadeButton type="submit" variant="primary">
+          Enviar
+        </ArcadeButton>
+      </TimeFade>
     </form>
   );
 }

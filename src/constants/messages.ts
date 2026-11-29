@@ -14,5 +14,6 @@ export const NOTICES = {
   WAITING_FIRST_WORD: "esperando la primera palabra...",
   nextLetter: (letter: string) => `siguiente palabra con "${letter.toUpperCase()}"...`,
   VALIDATING: "Consultando la matrix...",
+  TIME_UP: "se acabó el tiempo. Conexión perdida",
   wordAccepted: (word: string) => `OK: "${word}" existe en el diccionario`,
 } as const;
