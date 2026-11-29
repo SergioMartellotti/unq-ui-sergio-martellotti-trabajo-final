@@ -90,9 +90,7 @@ function GameSession({ onPlayAgain }: { onPlayAgain: () => void }) {
         )}
       </div>
 
-      <TimeFade opacity={fadeOpacity} testId="chain-wrapper" className="w-full">
-        <WordChain words={words} />
-      </TimeFade>
+      <WordChain words={words} opacity={fadeOpacity} />
     </ScreenLayout>
   );
 }
