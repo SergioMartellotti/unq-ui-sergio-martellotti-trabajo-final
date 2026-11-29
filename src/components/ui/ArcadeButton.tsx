@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 type ArcadeButtonVariant = "primary" | "secondary";
+type ArcadeButtonSize = "full" | "compact";
 
 type ArcadeButtonProps = {
   children: string;
@@ -9,12 +10,17 @@ type ArcadeButtonProps = {
   onClick?: () => void;
   type?: "button" | "submit";
   variant?: ArcadeButtonVariant;
+  // full: ancho de columna (menús). compact: lo justo para el texto (al lado de un input).
+  size?: ArcadeButtonSize;
 };
 
-const baseClasses = `w-full max-w-[320px] px-[24px] py-[16px] border-4
-                     font-arcade text-[14px] leading-[20px] text-center uppercase
-                     transition-colors
+const baseClasses = `border-4 font-arcade text-center uppercase transition-colors
                      focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-error`;
+
+const sizeClasses: Record<ArcadeButtonSize, string> = {
+  full: "w-full max-w-[320px] px-[24px] py-[16px] text-[14px] leading-[20px]",
+  compact: "shrink-0 px-[16px] py-[12px] text-[12px] leading-[16px]",
+};
 
 const variantClasses: Record<ArcadeButtonVariant, string> = {
   primary: "bg-primary border-primary text-screen hover:bg-ink hover:border-ink",
@@ -27,8 +33,9 @@ export default function ArcadeButton({
   onClick,
   type = "button",
   variant = "secondary",
+  size = "full",
 }: ArcadeButtonProps) {
-  const className = `${baseClasses} ${variantClasses[variant]}`;
+  const className = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]}`;
 
   if (to) {
     return (

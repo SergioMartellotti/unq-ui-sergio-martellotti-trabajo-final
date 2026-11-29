@@ -26,9 +26,11 @@ export default function WordForm({ onSubmit, busy, submitOpacity = 1 }: WordForm
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full flex flex-col items-center gap-[24px]">
-      <div className="w-full flex items-center gap-[12px] border-b-4 border-ink focus-within:border-primary">
-        <span aria-hidden="true" className="font-matrix text-[32px] text-primary">
+    // Input y botón en la misma fila: así ocupa menos alto y en el celular
+    // queda todo arriba del teclado.
+    <form onSubmit={handleSubmit} className="w-full flex items-end gap-[12px]">
+      <div className="flex-1 min-w-0 flex items-center gap-[8px] border-b-4 border-ink focus-within:border-primary">
+        <span aria-hidden="true" className="font-matrix text-[28px] sm:text-[32px] text-primary">
           &gt;
         </span>
         <input
@@ -39,13 +41,16 @@ export default function WordForm({ onSubmit, busy, submitOpacity = 1 }: WordForm
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          className="flex-1 min-w-0 bg-transparent py-[8px] outline-none
-                     font-terminal text-[36px] leading-[40px] text-ink uppercase caret-primary"
+          // En el celular, la tecla Enter del teclado muestra "enviar" en vez de "siguiente".
+          enterKeyHint="send"
+          className="flex-1 min-w-0 bg-transparent py-[6px] outline-none
+                     font-terminal text-[30px] leading-[36px] sm:text-[36px] sm:leading-[40px]
+                     text-ink uppercase caret-primary"
         />
       </div>
 
-      <TimeFade opacity={submitOpacity} className="w-full flex justify-center">
-        <ArcadeButton type="submit" variant="primary">
+      <TimeFade opacity={submitOpacity} className="shrink-0">
+        <ArcadeButton type="submit" variant="primary" size="compact">
           Enviar
         </ArcadeButton>
       </TimeFade>

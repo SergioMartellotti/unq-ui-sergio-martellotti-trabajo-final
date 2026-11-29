@@ -21,6 +21,14 @@ describe("<Game />", () => {
     expect(screen.getByLabelText("Palabra")).toHaveFocus();
   });
 
+  it("'Salir' vuelve al inicio", async () => {
+    const user = renderGame();
+
+    await user.click(screen.getByRole("link", { name: "Salir" }));
+
+    expect(screen.getByRole("heading", { name: "Palabras Encadenadas" })).toBeInTheDocument();
+  });
+
   it("con una palabra que existe muestra OK y limpia el input", async () => {
     mockFetch().mockResolvedValue(jsonResponse({ exists: true }));
     const user = renderGame();
