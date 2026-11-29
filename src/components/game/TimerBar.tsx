@@ -1,4 +1,5 @@
 import { TIMER_WARNING_SECONDS, TURN_SECONDS } from "../../constants/game";
+import { formatTwoDigits } from "../../utils/format";
 
 type TimerBarProps = {
   secondsLeft: number;
@@ -35,7 +36,7 @@ export default function TimerBar({ secondsLeft, fraction, running }: TimerBarPro
         aria-hidden="true"
         className={`w-[56px] text-right font-arcade text-[14px] ${warning ? "text-error" : "text-ink"}`}
       >
-        {String(secondsLeft).padStart(2, "0")}s
+        {formatTwoDigits(secondsLeft)}s
       </span>
     </div>
   );

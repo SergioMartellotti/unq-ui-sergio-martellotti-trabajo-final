@@ -1,6 +1,7 @@
 import { TURN_SECONDS } from "../../constants/game";
 import { ROUTES } from "../../constants/routes";
 import { RULES_PROMPT } from "../../constants/texts";
+import { formatTwoDigits } from "../../utils/format";
 import ArcadeButton from "../ui/ArcadeButton";
 import ScreenLayout from "../ui/ScreenLayout";
 import TypedLine from "../ui/TypedLine";
@@ -39,7 +40,7 @@ export default function Rules() {
         {RULES.map((rule, index) => (
           <li key={rule} className="flex gap-[12px]">
             <span aria-hidden="true" className="font-matrix text-[18px] text-primary shrink-0">
-              [{String(index + 1).padStart(2, "0")}]
+              [{formatTwoDigits(index + 1)}]
             </span>
             <span>{rule}</span>
           </li>

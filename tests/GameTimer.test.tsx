@@ -88,11 +88,8 @@ describe("<Game /> tiempo", () => {
     await submitWord(user, "casa");
     await advanceSeconds(TURN_SECONDS);
 
-    expect(timeLeft()).toBe(0);
-    expect(screen.getByRole("alert")).toHaveTextContent(/fin de la simulacion/i);
-    expect(screen.getByText(NOTICES.TIME_UP)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Fin de la simulacion" })).toBeInTheDocument();
     expect(screen.queryByLabelText("Palabra")).not.toBeInTheDocument();
-    expect(chainItems()).toHaveLength(1);
   });
 
   it("si el tiempo se acaba mientras se espera la API, esa palabra no cuenta", async () => {
@@ -110,7 +107,7 @@ describe("<Game /> tiempo", () => {
     await flush();
 
     expect(chainItems()).toHaveLength(1);
-    expect(screen.getByText("0004")).toBeInTheDocument();
+    expect(screen.getByText("Puntaje final").nextElementSibling).toHaveTextContent("0004");
   });
 
   it("la cadena, la línea de la letra siguiente y el botón Enviar se apagan con el tiempo y vuelven con una palabra válida", async () => {
@@ -132,13 +129,49 @@ describe("<Game /> tiempo", () => {
     fading().forEach((element) => expect(Number(element.style.opacity)).toBeGreaterThan(0.9));
   });
 
-  it("al terminar, la línea que avisa que se acabó el tiempo se ve normal", async () => {
+});
+
+describe("<Game /> fin de partida", () => {
+  // Juega una partida con estas palabras (todas válidas) y deja que se acabe el tiempo.
+  async function playAndLose(words: string[]) {
     mockFetch().mockImplementation(async () => jsonResponse({ exists: true }));
     const user = renderGame();
-
-    await submitWord(user, "casa");
+    for (const word of words) await submitWord(user, word);
     await advanceSeconds(TURN_SECONDS);
+    return user;
+  }
 
-    expect(screen.getByTestId("prompt-wrapper")).toHaveStyle({ opacity: "1" });
+  it("muestra la cantidad de palabras, el puntaje final y la cadena", async () => {
+    await playAndLose(["casa", "árbol"]);
+
+    const heading = screen.getByRole("heading", { name: "Fin de la simulacion" });
+    expect(heading).toHaveFocus(); // el lector de pantalla anuncia el fin
+    expect(screen.getByText(NOTICES.TIME_UP)).toBeInTheDocument();
+    expect(screen.getByText("Palabras encadenadas").nextElementSibling).toHaveTextContent("2");
+    expect(screen.getByText("Puntaje final").nextElementSibling).toHaveTextContent("0009");
+    expect(chainItems()).toHaveLength(2);
+  });
+
+  it("'Jugar de nuevo' arranca una partida desde cero", async () => {
+    const user = await playAndLose(["casa"]);
+
+    await user.click(screen.getByRole("button", { name: "Jugar de nuevo" }));
+
+    expect(screen.getByRole("heading", { name: "Partida" })).toBeInTheDocument();
+    expect(screen.getByText("0000")).toBeInTheDocument();
+    expect(chainItems()).toHaveLength(0);
+    expect(timeLeft()).toBe(TURN_SECONDS);
+    expect(screen.getByLabelText("Palabra")).toHaveFocus();
+
+    await advanceSeconds(3); // la nueva partida espera la primera palabra
+    expect(timeLeft()).toBe(TURN_SECONDS);
+  });
+
+  it("'Volver al inicio' lleva al menú", async () => {
+    const user = await playAndLose(["casa"]);
+
+    await user.click(screen.getByRole("link", { name: "Volver al inicio" }));
+
+    expect(screen.getByRole("heading", { name: "Palabras Encadenadas" })).toBeInTheDocument();
   });
 });

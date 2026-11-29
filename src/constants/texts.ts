@@ -5,8 +5,8 @@
 // El primero explica el juego: es el que leen los lectores de pantalla y el que
 // queda fijo si el sistema pide reducir animaciones.
 export const HOME_SUBTITLES = [
-  "Neo está atrapado en la Matrix y necesita tu ayuda. Encadená palabras antes de que se acabe el tiempo",
-  "Escribí rápido: el sistema no espera",
+  "Guiá a Neo con tus palabras para escapar de la Matrix antes de que lo atrapen los Agentes",
+  "Escribí rápido: los Agentes se acercan",
   "Cada palabra es un eslabón. No rompas la cadena",
   "Conectando con el diccionario... OK",
 ];

@@ -23,7 +23,7 @@ export default function Home() {
         aria-hidden="true"
         className="font-arcade text-[12px] text-error uppercase animate-blink motion-reduce:animate-none"
       >
-        Insertar ficha
+        Presiona iniciar
       </p>
     </ScreenLayout>
   );

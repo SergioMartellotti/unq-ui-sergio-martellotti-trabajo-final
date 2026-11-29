@@ -1,4 +1,4 @@
-import { SCORE_DIGITS } from "../../constants/game";
+import { formatScore, formatTwoDigits } from "../../utils/format";
 
 type ScoreBoardProps = {
   score: number;
@@ -11,11 +11,11 @@ export default function ScoreBoard({ score, wordCount }: ScoreBoardProps) {
     <dl className="w-full flex justify-between font-arcade text-[12px] leading-[20px] uppercase">
       <div className="flex gap-[12px]">
         <dt className="text-muted">Palabras</dt>
-        <dd className="text-ink">{String(wordCount).padStart(2, "0")}</dd>
+        <dd className="text-ink">{formatTwoDigits(wordCount)}</dd>
       </div>
       <div className="flex gap-[12px]">
         <dt className="text-muted">Puntos</dt>
-        <dd className="text-primary">{String(score).padStart(SCORE_DIGITS, "0")}</dd>
+        <dd className="text-primary">{formatScore(score)}</dd>
       </div>
     </dl>
   );
