@@ -52,7 +52,7 @@ export default function GameOver({ words, score, onPlayAgain }: GameOverProps) {
         </div>
       </dl>
 
-      <WordChain words={words} />
+      <WordChain words={words} layout="vertical" />
 
       <ButtonRow label="Acciones">
         <ArcadeButton to={ROUTES.HOME}>Volver al inicio</ArcadeButton>

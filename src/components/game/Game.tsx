@@ -90,7 +90,7 @@ function GameSession({ onPlayAgain }: { onPlayAgain: () => void }) {
         )}
       </div>
 
-      <WordChain words={words} opacity={fadeOpacity} />
+      <WordChain words={words} layout="inline" opacity={fadeOpacity} />
     </ScreenLayout>
   );
 }
