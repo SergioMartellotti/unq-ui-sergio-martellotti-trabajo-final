@@ -17,4 +17,5 @@ export const DEFAULT_SCORES: ScoreEntry[] = [
   { id: "base-mtx", initials: "MTX", score: 32, words: 5, date: "2026-01-01T00:00:02.000Z" },
   { id: "base-sjm", initials: "SJM", score: 21, words: 4, date: "2026-01-01T00:00:03.000Z" },
   { id: "base-aic", initials: "AIC", score: 12, words: 2, date: "2026-01-01T00:00:04.000Z" },
+  { id: "base-dac", initials: "DAC", score: 11, words: 2, date: "2026-01-01T00:00:05.000Z" },
 ];

@@ -45,27 +45,30 @@ export default function GameOver({ words, score, onPlayAgain }: GameOverProps) {
   };
 
   return (
-    <ScreenLayout>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="font-arcade text-[20px] leading-[36px] text-error text-center uppercase outline-none"
-      >
-        Fin de la simulacion
-      </h1>
+    <ScreenLayout spacing="compact">
+      {/* Título y línea de terminal juntos, como un solo bloque */}
+      <div className="w-full flex flex-col items-center gap-[4px]">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-arcade text-[18px] leading-[28px] sm:text-[20px] sm:leading-[32px] text-error text-center uppercase outline-none"
+        >
+          Fin de la simulacion
+        </h1>
 
-      <p className="w-full min-h-[26px]">
-        <TypedLine messages={PROMPT_MESSAGES} accessibleText={NOTICES.TIME_UP} loop={false} />
-      </p>
+        <p className="w-full min-h-[26px]">
+          <TypedLine messages={PROMPT_MESSAGES} accessibleText={NOTICES.TIME_UP} loop={false} />
+        </p>
+      </div>
 
-      <dl className="w-full grid grid-cols-2 gap-[16px] text-center">
-        <div className="border-4 border-ink p-[16px] flex flex-col gap-[12px]">
-          <dt className="font-terminal text-[22px] text-muted">Palabras encadenadas</dt>
-          <dd className="font-arcade text-[28px] text-ink">{words.length}</dd>
+      <dl className="w-full grid grid-cols-2 gap-[12px] text-center">
+        <div className="border-4 border-ink px-[8px] py-[8px] flex flex-col justify-center gap-[4px]">
+          <dt className="font-terminal text-[20px] leading-[22px] text-muted">Palabras encadenadas</dt>
+          <dd className="font-arcade text-[22px] leading-[30px] sm:text-[26px] text-ink">{words.length}</dd>
         </div>
-        <div className="border-4 border-primary p-[16px] flex flex-col gap-[12px]">
-          <dt className="font-terminal text-[22px] text-muted">Puntaje final</dt>
-          <dd className="font-arcade text-[28px] text-primary">{formatScore(score)}</dd>
+        <div className="border-4 border-primary px-[8px] py-[8px] flex flex-col justify-center gap-[4px]">
+          <dt className="font-terminal text-[20px] leading-[22px] text-muted">Puntaje final</dt>
+          <dd className="font-arcade text-[22px] leading-[30px] sm:text-[26px] text-primary">{formatScore(score)}</dd>
         </div>
       </dl>
 

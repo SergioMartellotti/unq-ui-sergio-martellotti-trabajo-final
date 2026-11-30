@@ -20,7 +20,7 @@ const baseClasses = `flex items-center justify-center border-4 font-arcade text-
 
 const sizeClasses: Record<ArcadeButtonSize, string> = {
   full: "w-full max-w-[320px] px-[12px] sm:px-[24px] py-[16px] text-[14px] leading-[20px]",
-  compact: "shrink-0 px-[16px] py-[12px] text-[12px] leading-[16px]",
+  compact: "shrink-0 px-[12px] sm:px-[16px] py-[12px] text-[11px] sm:text-[12px] leading-[16px]",
 };
 
 const variantClasses: Record<ArcadeButtonVariant, string> = {
