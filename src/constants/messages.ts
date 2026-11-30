@@ -8,6 +8,7 @@ export const ERRORS = {
   VALIDATION_FAILED: "ERROR: no se pudo validar la palabra. Probá de nuevo",
   chainBroken: (letter: string) =>
     `ERROR: la cadena se rompe. Tiene que empezar con "${letter.toUpperCase()}"`,
+  INITIALS_INVALID: "Ingresá 3 letras",
 } as const;
 
 export const NOTICES = {
@@ -16,4 +17,7 @@ export const NOTICES = {
   VALIDATING: "Consultando la matrix...",
   TIME_UP: "se acabó el tiempo. Conexión perdida",
   wordAccepted: (word: string) => `OK: "${word}" existe en el diccionario`,
+  // En fuente arcade: sin tildes.
+  newRecord: (rank: number) => `Nuevo record - puesto ${rank}`,
+  notInTop: (lowest: string) => `No entraste al top 10: el último tiene ${lowest} puntos`,
 } as const;

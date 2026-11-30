@@ -1,7 +1,9 @@
 import { act, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FADE_MIN_OPACITY, TURN_SECONDS } from "../src/constants/game";
-import { NOTICES } from "../src/constants/messages";
+import { DEFAULT_SCORES, LEADERBOARD_SIZE, LEADERBOARD_STORAGE_KEY } from "../src/constants/leaderboard";
+import { ERRORS, NOTICES } from "../src/constants/messages";
+import { rankFor } from "../src/utils/leaderboard";
 import { jsonResponse, mockFetch, renderApp } from "./helpers";
 
 // Tests del tiempo de la partida, con reloj falso para no esperar segundos reales.
@@ -144,8 +146,7 @@ describe("<Game /> fin de partida", () => {
   it("muestra la cantidad de palabras, el puntaje final y la cadena", async () => {
     await playAndLose(["casa", "árbol"]);
 
-    const heading = screen.getByRole("heading", { name: "Fin de la simulacion" });
-    expect(heading).toHaveFocus(); // el lector de pantalla anuncia el fin
+    expect(screen.getByRole("heading", { name: "Fin de la simulacion" })).toBeInTheDocument();
     expect(screen.getByText(NOTICES.TIME_UP)).toBeInTheDocument();
     expect(screen.getByText("Palabras encadenadas").nextElementSibling).toHaveTextContent("2");
     expect(screen.getByText("Puntaje final").nextElementSibling).toHaveTextContent("0009");
@@ -173,5 +174,54 @@ describe("<Game /> fin de partida", () => {
     await user.click(screen.getByRole("link", { name: "Volver al inicio" }));
 
     expect(screen.getByRole("heading", { name: "Palabras Encadenadas" })).toBeInTheDocument();
+  });
+
+  describe("ranking", () => {
+    it("si entra al top 10 pide las iniciales y al guardar muestra la tabla con el puntaje resaltado", async () => {
+      const user = await playAndLose(["casa", "árbol"]); // 9 puntos
+
+      expect(screen.getByText(NOTICES.newRecord(rankFor(DEFAULT_SCORES, 9)))).toBeInTheDocument();
+      const initials = screen.getByLabelText("Tus iniciales");
+      expect(initials).toHaveFocus();
+
+      await user.type(initials, "s1ma"); // el número no se llega a escribir
+      expect(initials).toHaveValue("SMA");
+      await user.click(screen.getByRole("button", { name: "Guardar" }));
+
+      expect(screen.getByRole("heading", { name: "Puntajes" })).toBeInTheDocument();
+      const newRow = document.querySelector('tr[aria-current="true"]') as HTMLElement;
+      expect(newRow).toHaveTextContent("SMA");
+      expect(newRow).toHaveTextContent("0009");
+      expect(localStorage.getItem(LEADERBOARD_STORAGE_KEY)).toContain('"initials":"SMA"');
+    });
+
+    it("con menos de 3 letras muestra un error y no guarda", async () => {
+      const user = await playAndLose(["casa"]);
+
+      await user.type(screen.getByLabelText("Tus iniciales"), "sm");
+      await user.click(screen.getByRole("button", { name: "Guardar" }));
+
+      expect(screen.getByRole("alert")).toHaveTextContent(ERRORS.INITIALS_INVALID);
+      expect(screen.getByRole("heading", { name: "Fin de la simulacion" })).toBeInTheDocument();
+      expect(localStorage.getItem(LEADERBOARD_STORAGE_KEY)).toBeNull();
+    });
+
+    it("si no entra al top 10 lo avisa, no pide iniciales y el foco va al título", async () => {
+      const fullTable = Array.from({ length: LEADERBOARD_SIZE }, (_, i) => ({
+        id: `full-${i}`,
+        initials: "TOP",
+        score: 100,
+        words: 10,
+        date: "2026-01-01T00:00:00.000Z",
+      }));
+      localStorage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(fullTable));
+
+      await playAndLose(["casa"]);
+
+      expect(screen.getByText(/No entraste al top 10: el último tiene 0100 puntos/)).toBeInTheDocument();
+      expect(screen.queryByLabelText("Tus iniciales")).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Fin de la simulacion" })).toHaveFocus();
+      expect(screen.getByRole("link", { name: "Ver puntajes" })).toBeInTheDocument();
+    });
   });
 });

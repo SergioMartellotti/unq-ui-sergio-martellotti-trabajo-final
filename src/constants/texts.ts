@@ -13,6 +13,8 @@ export const HOME_SUBTITLES = [
 
 export const RULES_PROMPT = "cargando protocolo... listo";
 
+export const SCORES_PROMPT = "accediendo a los registros... listo";
+
 // Velocidades del efecto de máquina de escribir, en milisegundos.
 export const TYPEWRITER = {
   TYPE_MS: 70, // entre letra y letra al escribir

@@ -17,6 +17,7 @@ export default function Home() {
           Iniciar
         </ArcadeButton>
         <ArcadeButton to={ROUTES.RULES}>Reglas</ArcadeButton>
+        <ArcadeButton to={ROUTES.SCORES}>Puntajes</ArcadeButton>
       </nav>
 
       <p
