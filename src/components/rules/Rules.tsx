@@ -15,7 +15,7 @@ const RULES = [
   "Escribí cualquier palabra para empezar la cadena.",
   "Cada palabra nueva tiene que empezar con la última letra de la anterior.",
   "Tiene que existir en el diccionario español y no podés repetirla.",
-  'Las tildes no cuentan: "mamá" encadena con la "a", y "árbol" y "arbol" son la misma palabra.',
+  'Las tildes no cuentan: "mamá" encadena con la "a", y "árbol" y "arbol" son la misma palabra. (Ver ejemplo ↓)',
   "Cada letra de una palabra válida suma 1 punto.",
   `Tenés ${TURN_SECONDS} segundos por turno. El tiempo arranca con la primera palabra y vuelve a ${TURN_SECONDS} con cada palabra válida.`,
   "Las palabras inválidas no suman puntos ni reinician el tiempo.",
