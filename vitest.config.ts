@@ -7,9 +7,10 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
-    // Los tests no dependen del .env: la API está mockeada, solo hace falta la URL.
+    // Los tests no dependen del .env: la API está mockeada, solo hacen falta la URL y la ruta.
     env: {
-      VITE_WORD_API_URL: 'https://word-api-hmlg.vercel.app/api',
+      VITE_WORD_API_URL: 'https://word-api-hmlg.vercel.app',
+      VITE_WORD_VALIDATE_ROUTE: '/api/validate',
     },
   },
 })
