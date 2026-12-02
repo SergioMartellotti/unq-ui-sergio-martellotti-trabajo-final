@@ -17,6 +17,24 @@ cd unq-ui-sergio-martellotti-trabajo-final
 npm install
 ```
 
+## Variables de entorno
+
+Es necesario crear un archivo `.env` en la raíz del proyecto (al lado de `package.json`) con la URL de la API de la cátedra que valida las palabras:
+
+```
+VITE_WORD_API_URL=https://word-api-hmlg.vercel.app/api
+```
+
+La forma más rápida es copiar el ejemplo que ya viene en el repo:
+
+```
+cp .env.example .env
+```
+
+(En Windows con PowerShell: `Copy-Item .env.example .env`).
+
+**Si falta el `.env` o la variable, la aplicación no levanta**: `npm run dev` y `npm run build` se detienen con un mensaje que indica qué variable falta. El `.env` no se sube al repositorio; solo se sube `.env.example` como referencia.
+
 ## Cómo ejecutarlo localmente
 
 ```
